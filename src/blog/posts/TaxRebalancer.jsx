@@ -7,10 +7,18 @@ import proposal from '../../assets/blog/tax-rebalancer/proposal.webp';
 import backtest from '../../assets/blog/tax-rebalancer/backtest.webp';
 
 const REPO = 'https://github.com/14harshaldhote/Tax-Aware-Portfolio-Rebalancer';
+const PAPER = 'https://dspace.mit.edu/handle/1721.1/135992';
+const WASH = 'https://www.irs.gov/publications/p550';
 
 export default function TaxRebalancer() {
   return (
     <PostLayout slug="tax-aware-rebalancer" links={[{ label: 'Source on GitHub', url: REPO }]}>
+      <Note title="About the numbers">
+        Every figure in this post comes from a backtest on simulated prices, not from real client accounts or live
+        trading. The numbers show that the method works as designed. They are not a promise of what a real portfolio
+        would save, and nothing here is investment or tax advice.
+      </Note>
+
       <H2>Where the idea came from</H2>
       <P>
         At work I build approval chains for a bank: who may do what, and a record of every step. I wanted a project
@@ -55,7 +63,8 @@ export default function TaxRebalancer() {
       />
       <P>
         Same stock, same day, same price, and one choice costs tax while the other saves it. On top of that, a lot held
-        more than a year is long-term and taxed at 20%, while a younger lot is short-term and taxed at 37%. So the engine
+        more than a year is long-term and a younger one is short-term, and the two are taxed differently. The app uses
+        the top US federal rates as defaults, 20% long-term and 37% short-term, and each account can set its own. So the engine
         never thinks in terms of “sell 10 Apple”. It thinks lot by lot.
       </P>
 
@@ -117,26 +126,28 @@ subject to  cash stays positive
         wide
       />
 
-      <H2>Part 4: The wash-sale rule, across the whole family</H2>
+      <H2>Part 4: The wash-sale rule, across the household</H2>
       <P>
-        In the US, if you sell at a loss and buy the same stock back within 30 days, the loss doesn’t count. This is the{' '}
-        <em>wash-sale rule</em>, and it is where many simple tools go wrong, in three ways:
+        In the US, if you sell at a loss and buy the same or a substantially identical stock within 30 days before or
+        after the sale, the loss doesn’t count for now. This is the <em>wash-sale rule</em> (see{' '}
+        <A href={WASH}>IRS Publication 550</A>), and it is where simple tools go wrong, in three ways:
       </P>
       <List
         items={[
           'Inside one rebalance. Selling a stock at a loss and buying it in the same proposal would cancel the saving. Making that a yes-or-no choice per stock turns the problem into a much harder integer one, so instead the engine solves twice: a first pass shows which stocks it wants to harvest and which it wants to buy, then it locks those choices and solves again.',
-          'Across accounts. Buying the stock in a spouse’s account or a sibling account still triggers the rule, so the check runs across every account in the household, not just one.',
-          'In an IRA. If the replacement is bought in a retirement account, the loss isn’t deferred, it is gone for good. The ledger records that case separately.',
+          'Across accounts. A purchase in your spouse’s account or in another of your own accounts still triggers the rule, so the check runs across every account in the household, not just one.',
+          'In an IRA. If the replacement is bought in your IRA, the loss is not added to the new shares’ cost the way it normally is, so it is lost for good (IRS Revenue Ruling 2008-5). The ledger records that case separately.',
         ]}
       />
       <P>
-        GOOG and GOOGL count as the same security, and replacement suggestions are always similar stocks from the same
-        sector, so the portfolio still tracks the index while the loss stays valid.
+        Whether two share classes of one company, like GOOG and GOOGL, are “substantially identical” isn’t clearly
+        settled, so the engine takes the cautious view and treats them as one security. Replacement suggestions are
+        different companies from the same sector, so the portfolio keeps tracking the index without repeating the stock.
       </P>
 
       <H2>Part 5: Is it worth it? Being honest about the number</H2>
       <P>
-        To measure the benefit, a backtest runs two portfolios side by side over two years of prices, from the same
+        To measure the benefit, a backtest runs two portfolios side by side over two years of simulated prices, from the same
         starting cash. One is a naive rebalancer that trims whatever is overweight and never looks at tax. The other is
         the tax-aware optimizer. The difference in tax paid, per year, as a share of the account, is called{' '}
         <em>tax alpha</em>.
@@ -152,11 +163,19 @@ subject to  cash stays positive
         ]}
       />
       <P>
-        The first number is the one marketing pages like to quote. The second is the honest one. Harvesting mostly{' '}
+        The first number is the tempting headline. The second is the honest one. Harvesting mostly{' '}
         <strong className="font-medium text-ink">defers</strong> tax rather than removing it: the replacement shares are
         bought cheaper, so a bigger gain is waiting if everything is sold later. Deferral is still valuable, because the
-        money stays invested and lots passed to heirs or given to charity may never be taxed, but showing only the first
-        number would oversell it. The app shows both.
+        money stays invested, and under current US rules shares left to heirs or given to charity can escape the gain
+        entirely. But showing only the first number would oversell it, so the app shows both.
+      </P>
+      <P>
+        How does that compare with real markets? The most thorough study I found, by Chaudhuri, Burnham and Lo in the{' '}
+        <A href={PAPER}>Financial Analysts Journal (2020)</A>, tested a simple loss-harvesting strategy on the 500
+        largest US stocks from 1926 to 2018, valued after the tax owed on selling everything. It found about 1.08% a year
+        before trading costs, and 0.82% once the wash-sale rule applied. The benefit was higher in falling markets, lower
+        in calm ones, and depended on tax rates. My 0.9% comes from simulated prices over two years and a different
+        setup, so it doesn’t confirm their result. It only shows my backtest lands in a believable range.
       </P>
       <P>
         A few more rules keep the backtest honest: index membership is point in time, so delisted companies are sold on
@@ -215,15 +234,15 @@ subject to  cash stays positive
 
       <Note title="What I learned">
         The maths was the fun part, but the most important number turned out to be the boring one: tax alpha after
-        selling everything. Getting a 4% headline was easy. Explaining why the real figure is under 1%, and why that is
-        still worth having, is what made me understand the problem.
+        selling everything. Getting a 4% headline was easy. Explaining why the after-liquidation figure is under 1%, and why
+        that is still worth having, is what made me understand the problem.
       </Note>
 
       <H2>What’s simplified</H2>
       <List
         items={[
+          'Prices are simulated by default (a script loads real ones for local runs), so the results are a test of the method, not a track record.',
           'Flat US federal tax rates: no state tax, no investment income surtax.',
-          'Prices are synthetic by default; a script loads real ones for local runs.',
           'Trades fill at the close with no market impact beyond the spread.',
         ]}
       />

@@ -1,7 +1,15 @@
 // Building blocks for blog posts, styled to match the rest of the site.
 
+// Section headings get an id from their text, so the "On this page" list can link to them.
+export const slugify = (text) =>
+  String(text).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export function H2({ children }) {
-  return <h2 className="mt-14 font-serif text-[2rem] leading-tight text-ink md:text-[2.4rem]">{children}</h2>;
+  return (
+    <h2 id={slugify(children)} className="mt-14 scroll-mt-24 font-serif text-[2rem] leading-tight text-ink md:text-[2.4rem]">
+      {children}
+    </h2>
+  );
 }
 
 export function H3({ children }) {
@@ -55,7 +63,7 @@ export function Note({ title, children }) {
 
 export function Figure({ src, alt, caption, wide = false }) {
   return (
-    <figure className={`mt-9 ${wide ? 'lg:-mx-24' : ''}`}>
+    <figure className={`mt-9 ${wide ? 'lg:-mx-24 xl:mx-0' : ''}`}>
       <img src={src} alt={alt} loading="lazy" className="w-full rounded-lg border border-rule" />
       {caption && <figcaption className="mt-3 font-mono text-[12px] leading-relaxed text-muted">{caption}</figcaption>}
     </figure>
