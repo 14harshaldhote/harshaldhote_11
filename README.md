@@ -40,3 +40,8 @@ lives in a small Redis store and is served by the Vercel function in [`api/views
 To switch it on once: in the Vercel project, open **Storage**, add an **Upstash Redis** database
 (free tier) and connect it to the project, then redeploy. Vercel adds the `KV_REST_API_URL` and
 `KV_REST_API_TOKEN` variables itself. Until then, and in `npm run dev`, the counter stays hidden.
+
+Only visits to the live site (`harshaldhote-11.vercel.app`) count, once per visitor session; local and
+preview links never do. To stop your own visits counting, open the site once with `?me` on the end
+(for example `https://harshaldhote-11.vercel.app/?me`) on each browser or phone you use. That browser
+still sees the total. `?me=off` undoes it.
