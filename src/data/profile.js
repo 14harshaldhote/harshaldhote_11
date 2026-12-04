@@ -11,7 +11,6 @@ export const profile = {
   email: 'dhoteh020@gmail.com',
   github: { handle: '14harshaldhote', url: 'https://github.com/14harshaldhote' },
   linkedin: { handle: 'harshal-dhote', url: 'https://www.linkedin.com/in/harshal-dhote-6929b7211/' },
-  resume: '/Harshal_Dhote_Resume.pdf',
 };
 
 export const currentJob = {

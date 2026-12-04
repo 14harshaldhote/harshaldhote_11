@@ -1,4 +1,4 @@
-import { Download, Github, Linkedin, Mail } from 'lucide-react';
+import { Github, Linkedin, Mail } from 'lucide-react';
 import portrait from '../assets/harshal-portrait.webp';
 import portraitMobile from '../assets/harshal-portrait-mobile.webp';
 import { profile } from '../data/profile';
@@ -33,16 +33,6 @@ export default function Hero() {
             >
               <Mail size={16} strokeWidth={1.75} />
               Get in touch
-            </a>
-            <a
-              href={profile.resume}
-              download
-              className="inline-flex h-11 items-center gap-2 rounded-md border border-rule px-3.5 text-sm font-medium text-ink transition-colors hover:border-ink/40 sm:px-4 lg:px-5"
-            >
-              <Download size={16} strokeWidth={1.75} />
-              <span>
-                Résumé<span className="hidden lg:inline"> (PDF)</span>
-              </span>
             </a>
             <div className="flex items-center gap-1.5 sm:gap-2 lg:gap-3">
               <span aria-hidden="true" className="mx-1 hidden h-6 w-px bg-rule sm:block" />

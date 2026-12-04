@@ -17,7 +17,6 @@ npm run lint
 
 Everything the site says lives in [`src/data/profile.js`](src/data/profile.js): the intro and profile card, selected work, other projects, the About text, toolkit and education.
 
-- **Résumé:** replace `public/Harshal_Dhote_Resume.pdf` (keep the file name, or update `profile.resume`).
 - **Photo:** replace `src/assets/harshal.jpg` (a square crop around 400×400 works best).
 - **Diagrams:** each experience or project entry can set `diagram` to one of the keys in [`src/components/diagrams/index.js`](src/components/diagrams/index.js). Leave it out to show text only.
 
