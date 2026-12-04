@@ -24,13 +24,13 @@ export const currentJob = {
 // Selected work. `diagram` picks a figure from src/components/diagrams (leave it out for text only).
 export const work = [
   {
-    tag: 'Personal project · 2026',
+    tag: 'Personal project · Quant engineering',
     title: 'Track the index, keep the tax',
     summary:
-      'A tax-aware portfolio rebalancer that keeps a portfolio close to its index while paying as little tax as possible. It picks which shares to sell lot by lot, harvests losses, follows the wash-sale rule across a whole family’s accounts, and books nothing until a second person approves.',
+      'My first step into quant engineering, the field I want to grow in. A tax-aware portfolio rebalancer that keeps a portfolio close to its index while paying as little tax as possible. It picks which shares to sell lot by lot, harvests losses, follows the wash-sale rule across every account in a household, and books nothing until a second person approves.',
     highlights: [
       'One convex optimizer weighs drift from the index against tax on every lot',
-      'Backtest reports tax saved both before and after selling everything: 4.3% and 0.9% a year',
+      'A backtest on simulated prices reports tax saved before and after selling everything: 4.3% and 0.9% a year',
       'Four-eyes approval, a pre-trade checklist and a hash-chained audit log',
     ],
     stack: ['Java', 'Spring Boot', 'Python', 'FastAPI', 'cvxpy', 'PostgreSQL', 'Redis', 'React'],

@@ -27,7 +27,7 @@ export default function ViewCount() {
     let counted = false;
     try { counted = sessionStorage.getItem('viewCounted') === '1'; } catch { /* storage blocked */ }
     const countable = window.location.hostname === LIVE_HOST && !navigator.webdriver && !isOwner() && !counted;
-    fetch(`/api/views${countable ? '?hit=1' : ''}`)
+    fetch(`/api/views/${countable ? '?hit=1' : ''}`)
       .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((d) => {
         setViews(d.views);

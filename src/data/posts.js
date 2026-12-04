@@ -7,9 +7,9 @@ import taxCover from '../assets/blog/tax-rebalancer/overview.webp';
 export const posts = [
   {
     slug: 'tax-aware-rebalancer',
-    title: 'My optimizer saved 4.3% a year in tax. The honest number is 0.9%.',
+    title: '4.3% or 0.9%? Measuring tax savings honestly',
     summary:
-      'How a lot-by-lot optimizer trades tracking error against tax, follows the wash-sale rule across a whole household, and why the honest tax-saving number is the smaller one.',
+      'How a lot-by-lot optimizer trades tracking error against tax, follows the wash-sale rule across a household, and why the honest tax-saving number is the smaller one. Tested on simulated prices and compared with published research.',
     date: '2026-12-04',
     readTime: '10 min read',
     tags: ['Quant', 'Optimization', 'Java', 'Python'],
