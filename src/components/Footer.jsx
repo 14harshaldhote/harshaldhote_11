@@ -1,4 +1,5 @@
 import { profile } from '../data/profile';
+import ViewCount from './ViewCount';
 
 export default function Footer() {
   return (
@@ -7,6 +8,7 @@ export default function Footer() {
         <p>
           © {new Date().getFullYear()} {profile.name}
         </p>
+        <ViewCount />
         <a href="#top" className="rounded hover:text-ink">
           Back to top ↑
         </a>

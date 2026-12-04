@@ -14,6 +14,7 @@ export default defineConfig({
       input: {
         main: page('./index.html'),
         lotuslab: page('./blog/lotuslab/index.html'),
+        'tax-aware-rebalancer': page('./blog/tax-aware-rebalancer/index.html'),
         'chest-ct-classifier': page('./blog/chest-ct-classifier/index.html'),
       },
     },
