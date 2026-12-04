@@ -1,4 +1,3 @@
-import { Download } from 'lucide-react';
 import Monogram from './Monogram';
 import { profile } from '../data/profile';
 import { useActiveSection } from '../hooks/useActiveSection';
@@ -53,15 +52,6 @@ export default function Header({ home = true }) {
             })}
           </ul>
         </nav>
-
-        <a
-          href={profile.resume}
-          download
-          className="inline-flex h-9 items-center gap-2 rounded-md border border-rule px-3 text-sm text-ink transition-colors hover:border-ink/40"
-        >
-          <Download size={15} strokeWidth={1.75} />
-          <span>Résumé</span>
-        </a>
       </div>
     </header>
   );

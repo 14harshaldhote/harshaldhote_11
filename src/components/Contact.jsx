@@ -6,7 +6,6 @@ import { profile } from '../data/profile';
 const links = [
   { label: 'GitHub', detail: `/${profile.github.handle}`, url: profile.github.url, external: true },
   { label: 'LinkedIn', detail: `/in/${profile.linkedin.handle}`, url: profile.linkedin.url, external: true },
-  { label: 'Résumé', detail: 'PDF, 1 page', url: profile.resume, download: true },
 ];
 
 function CopyEmail() {
@@ -56,13 +55,12 @@ export default function Contact() {
         <CopyEmail />
       </div>
 
-      <ul className="mt-12 grid gap-px border-y border-rule bg-rule sm:grid-cols-3">
-        {links.map(({ label, detail, url, external, download }) => (
+      <ul className="mt-12 grid gap-px border-y border-rule bg-rule sm:grid-cols-2">
+        {links.map(({ label, detail, url, external }) => (
           <li key={label} className="bg-paper sm:px-5 sm:first:pl-0 sm:last:pr-0">
             <a
               href={url}
               {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-              {...(download ? { download: true } : {})}
               className="group flex items-center justify-between gap-4 py-5"
             >
               <span>
