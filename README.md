@@ -36,10 +36,11 @@ Colours are CSS variables in [`src/index.css`](src/index.css) (`:root` for light
 ## View counter
 
 The footer shows how many times the site has been viewed (one count per browser session). The count
-lives in a small Redis store and is served by the Vercel function in [`api/views.js`](api/views.js).
-To switch it on once: in the Vercel project, open **Storage**, add an **Upstash Redis** database
-(free tier) and connect it to the project, then redeploy. Vercel adds the `KV_REST_API_URL` and
-`KV_REST_API_TOKEN` variables itself. Until then, and in `npm run dev`, the counter stays hidden.
+is served by the Vercel function in [`api/views.js`](api/views.js) and stored in whichever database is
+connected to the Vercel project under **Storage**: a **Neon Postgres** database (it uses `DATABASE_URL`
+and creates a one-row `site_views` table on first use) or an **Upstash Redis** one (`KV_REST_API_URL`
+and `KV_REST_API_TOKEN`). After connecting one, redeploy. Until then, and in `npm run dev`, the counter
+stays hidden.
 
 Only visits to the live site (`harshaldhote-11.vercel.app`) count, once per visitor session; local and
 preview links never do. To stop your own visits counting, open the site once with `?me` on the end
