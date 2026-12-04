@@ -8,7 +8,7 @@ export default function Work() {
     <Section id="work" index="01" title="Selected work">
       <p className="max-w-2xl text-[17px] leading-relaxed text-muted">
         I’m a {currentJob.role} at <span className="text-ink">{currentJob.company}</span> in {currentJob.location}, since{' '}
-        {currentJob.since}. Two stories from there, and three things I built on my own.
+        {currentJob.since}. First my latest personal project, then two stories from work and three more things I built on my own.
       </p>
 
       <div className="mt-4 divide-y divide-rule border-b border-rule">

@@ -24,6 +24,23 @@ export const currentJob = {
 // Selected work. `diagram` picks a figure from src/components/diagrams (leave it out for text only).
 export const work = [
   {
+    tag: 'Personal project · 2026',
+    title: 'Track the index, keep the tax',
+    summary:
+      'A tax-aware portfolio rebalancer that keeps a portfolio close to its index while paying as little tax as possible. It picks which shares to sell lot by lot, harvests losses, follows the wash-sale rule across a whole family’s accounts, and books nothing until a second person approves.',
+    highlights: [
+      'One convex optimizer weighs drift from the index against tax on every lot',
+      'Backtest reports tax saved both before and after selling everything: 4.3% and 0.9% a year',
+      'Four-eyes approval, a pre-trade checklist and a hash-chained audit log',
+    ],
+    stack: ['Java', 'Spring Boot', 'Python', 'FastAPI', 'cvxpy', 'PostgreSQL', 'Redis', 'React'],
+    link: { label: 'Source on GitHub', url: 'https://github.com/14harshaldhote/Tax-Aware-Portfolio-Rebalancer' },
+    post: { label: 'How I built it', url: '/blog/tax-aware-rebalancer/' },
+    diagram: 'frontier',
+    figure: 1,
+    caption: 'each lot’s gain or loss goes into the optimizer, and λ picks a point between tracking the index and saving tax',
+  },
+  {
     tag: 'At work · Banking',
     title: 'Approvals a bank can trust',
     summary:
@@ -35,7 +52,7 @@ export const work = [
     ],
     stack: ['Java', 'Spring Boot', 'MySQL'],
     diagram: 'approval',
-    figure: 1,
+    figure: 2,
     caption: 'a request climbing six checker levels, every step written to the audit log',
   },
   {
@@ -50,7 +67,7 @@ export const work = [
     ],
     stack: ['Python', 'Java', 'MySQL'],
     diagram: 'rules',
-    figure: 2,
+    figure: 3,
     caption: 'rules make the first call; people correct it, and the rules learn',
   },
   {
@@ -65,7 +82,7 @@ export const work = [
     ],
     stack: ['Java', 'Spring Boot', 'MySQL', 'Redis', 'AWS'],
     diagram: 'tenants',
-    figure: 3,
+    figure: 4,
     caption: 'every garage gets its own lane down to its own rows',
   },
   {
@@ -81,7 +98,7 @@ export const work = [
     stack: ['Django', 'Celery', 'Redis', 'PostgreSQL'],
     link: { label: 'Source on GitHub', url: 'https://github.com/14harshaldhote/fulFil' },
     diagram: 'import',
-    figure: 4,
+    figure: 5,
     caption: 'rows queued, crunched by workers, progress streamed back',
   },
   {
@@ -98,7 +115,7 @@ export const work = [
     link: { label: 'Source on GitHub', url: 'https://github.com/14harshaldhote/LotusLab' },
     post: { label: 'How I built it', url: '/blog/lotuslab/' },
     diagram: 'pond',
-    figure: 5,
+    figure: 6,
     caption: 'rain and runoff in, evaporation, seepage and overflow out, every hour',
   },
 ];

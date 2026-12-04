@@ -2,8 +2,20 @@
 // built as its own page at /blog/<slug>/ (see vite.config.js).
 import lotusCover from '../assets/blog/lotuslab/morning.webp';
 import ctCover from '../assets/blog/chest-ct/dashboard.webp';
+import taxCover from '../assets/blog/tax-rebalancer/overview.webp';
 
 export const posts = [
+  {
+    slug: 'tax-aware-rebalancer',
+    title: 'My optimizer saved 4.3% a year in tax. The honest number is 0.9%.',
+    summary:
+      'How a lot-by-lot optimizer trades tracking error against tax, follows the wash-sale rule across a whole household, and why the honest tax-saving number is the smaller one.',
+    date: '2026-12-04',
+    readTime: '10 min read',
+    tags: ['Quant', 'Optimization', 'Java', 'Python'],
+    cover: taxCover,
+    coverAlt: 'The rebalancer account overview: value, unrealised gain, return and tracking error, tax saved this year with a gains budget meter, and a performance chart against the index.',
+  },
   {
     slug: 'lotuslab',
     title: 'Building a pond that runs on real weather',
